@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TATA IPL 2026 Live Dashboard</title>
+    <!-- Google Fonts for sleek typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob csk-blob"></div>
+        <div class="blob rcb-blob"></div>
+        <div class="blob accent-blob"></div>
+    </div>
+
+    <div class="dashboard-container">
+        <header class="header neon-glass-panel">
+            <div class="logo-area">
+                <h1>TATA <span class="accent-text">IPL</span> 2026</h1>
+                <p>Advanced Real-time Analytics</p>
+            </div>
+            <div class="status-indicator">
+                <span class="pulse-dot"></span>
+                <span>LIVE</span>
+            </div>
+        </header>
+
+        <main class="grid-layout">
+            <!-- Main Live Score Widget -->
+            <section class="live-match-widget premium-glass-panel">
+                <div class="widget-header">
+                    <h2><i class="fa-solid fa-tower-broadcast"></i> Current Match</h2>
+                    <span class="match-info">Match 45 • M. A. Chidambaram Stadium</span>
+                </div>
+                
+                <div class="scoreboard">
+                    <div class="team-block csk-glow">
+                        <div class="team-logo">CSK</div>
+                        <h3 class="team-name">Chennai Super Kings</h3>
+                        <div class="score-display">
+                            <span class="runs" id="team1-runs">174</span>
+                            <span class="slash">/</span>
+                            <span class="wickets" id="team1-wickets">4</span>
+                        </div>
+                        <div class="overs" id="team1-overs">18.2 Overs</div>
+                    </div>
+
+                    <div class="vs-badge">VS</div>
+
+                    <div class="team-block rcb-glow">
+                        <div class="team-logo">RCB</div>
+                        <h3 class="team-name" id="team2-target">To Bat</h3>
+                        <div class="score-display">
+                            <span class="runs" id="team2-runs">0</span>
+                            <span class="slash">/</span>
+                            <span class="wickets" id="team2-wickets">0</span>
+                        </div>
+                        <div class="overs" id="team2-overs">0.0 Overs</div>
+                    </div>
+                </div>
+
+                <div class="match-context">
+                    <div class="stat-box">
+                        <span class="label">Current Run Rate</span>
+                        <span class="value" id="current-rr">9.49</span>
+                    </div>
+                    <div class="stat-box live-event-box">
+                        <span class="label">Last Event</span>
+                        <span class="value highlight-event" id="last-event">FOUR!</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="label">Projected Score</span>
+                        <span class="value" id="projected-score">192</span>
+                    </div>
+                </div>
+
+                <div class="recent-balls-container">
+                    <span class="label">This Over:</span>
+                    <div class="recent-balls" id="recent-balls">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <!-- Points Table Mini -->
+                <div class="points-table-widget premium-glass-panel">
+                    <div class="widget-header">
+                        <h2><i class="fa-solid fa-list-ol"></i> Top 4 Standings</h2>
+                    </div>
+                    <table class="standings-table">
+                        <thead>
+                            <tr>
+                                <th>Team</th>
+                                <th>P</th>
+                                <th>Pts</th>
+                                <th>NRR</th>
+                            </tr>
+                        </thead>
+                        <tbody id="points-table-body">
+                            <!-- Populated via JS -->
+                        </tbody>
+                    </table>
+                    <a href="#" class="view-all-link">Full Table <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+
+                <!-- Live Update Log -->
+                <div class="update-log-widget premium-glass-panel">
+                    <div class="widget-header">
+                        <h2><i class="fa-solid fa-bolt"></i> Match Updates</h2>
+                    </div>
+                    <ul class="commentary-list" id="commentary-list">
+                        <!-- Populated via JS -->
+                    </ul>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <script src="liveEngine.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
